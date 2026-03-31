@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Vida Plena - Menopausia Consciente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== ESTILOS (mismos que antes, solo añadimos algunos para la nueva sección) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef7f0;
+            color: #2d2a24;
+            line-height: 1.5;
+            padding: 0 0 2rem 0;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        header {
+            background: linear-gradient(135deg, #ffb6b9 0%, #f5c6a0 100%);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #3b2a1f;
+            margin-bottom: 0.5rem;
+        }
+        .tagline {
+            font-size: 1.1rem;
+            color: #4e3b2c;
+            font-weight: 500;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ffe0cc;
+            padding-bottom: 0.5rem;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            color: #7b5a45;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #ffb6b9;
+            color: #3b2a1f;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .tab-content {
+            display: none;
+            animation: fade 0.2s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(5px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #ffe0cc;
+        }
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #b45f3b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .accordion {
+            margin-top: 1rem;
+        }
+        .accordion-item {
+            border-bottom: 1px solid #f5e1d0;
+        }
+        .accordion-header {
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            color: #4e3b2c;
+        }
+        .accordion-header i {
+            transition: transform 0.2s;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-bottom: 0;
+            color: #5c4a38;
+        }
+        .accordion-content.show {
+            max-height: 500px;
+            padding-bottom: 1rem;
+        }
+        .mood-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .mood-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .mood-btn {
+            background: #fff0e6;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .mood-btn.selected {
+            background: #ffb6b9;
+            color: #2d2a24;
+        }
+        textarea, input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            border: 1px solid #ffd9c4;
+            font-family: inherit;
+            background: #fffcf9;
+        }
+        button.primary {
+            background: #b45f3b;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.primary:hover {
+            background: #9a4d2e;
+        }
+        .entries-list {
+            margin-top: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .entry-item {
+            background: #fff6ef;
+            border-radius: 1rem;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .plate-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .plate {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: conic-gradient(#87b38b 0% 50%, #f2c94c 50% 75%, #e6a87e 75% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .plate-inner {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #5a3e2c;
+        }
+        .plate-legend {
+            flex: 1;
+        }
+        .community-post {
+            background: #fff3ea;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .daily-tip {
+            background: #faeedf;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .steps-input-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .steps-input-group input {
+            flex: 2;
+            min-width: 150px;
+        }
+        .steps-history {
+            margin-top: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+            border: 1px solid #ffd9c4;
+            border-radius: 1rem;
+            background: #fffcf9;
+            overflow: hidden;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .message {
+            max-width: 85%;
+            padding: 0.75rem;
+            border-radius: 1.2rem;
+            line-height: 1.4;
+            font-size: 0.95rem;
+        }
+        .user-message {
+            background: #ffb6b9;
+            color: #3b2a1f;
+            align-self: flex-end;
+            border-bottom-right-radius: 0.3rem;
+        }
+        .bot-message {
+            background: #f0e4d4;
+            color: #2d2a24;
+            align-self: flex-start;
+            border-bottom-left-radius: 0.3rem;
+        }
+        .chat-input-area {
+            display: flex;
+            padding: 0.75rem;
+            background: white;
+            border-top: 1px solid #ffe0cc;
+        }
+        .chat-input-area input {
+            flex: 1;
+            margin-right: 0.5rem;
+        }
+        .chat-input-area button {
+            background: #b45f3b;
+            border: none;
+            color: white;
+            border-radius: 2rem;
+            padding: 0 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .confidential-note {
+            font-size: 0.8rem;
+            text-align: center;
+            color: #b29a84;
+            margin-top: 0.5rem;
+        }
+        .exercise-result {
+            background: #fff3ea;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #b29a84;
+        }
+        @media (max-width: 680px) {
+            .tabs {
+                gap: 0.2rem;
+            }
+            .tab-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.85rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🌿 Vida Plena</h1>
+        <div class="tagline">Menopausia sin miedo · Nutre tu cuerpo, calma tu mente</div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="inicio">🌸 Inicio</button>
+        <button class="tab-btn" data-tab="aprender">📘 Aprender</button>
+        <button class="tab-btn" data-tab="emociones">❤️ Registro emocional</button>
+        <button class="tab-btn" data-tab="plato">🍽️ Plato saludable</button>
+        <button class="tab-btn" data-tab="ejercicio">🏃 Ejercicio sugerido</button>
+        <button class="tab-btn" data-tab="pasos">🚶 Pasos</button>
+        <button class="tab-btn" data-tab="chat">💬 Chat</button>
+        <button class="tab-btn" data-tab="comunidad">🤝 Comunidad</button>
+    </div>
+
+    <!-- Inicio (sin cambios) -->
+    <div id="inicio" class="tab-content active">
+        <div class="card">
+            <h2><i class="fas fa-heart"></i> Bienvenida</h2>
+            <p>Si has llegado aquí sintiendo que ya no reconoces tu cuerpo, que cada comida es un motivo de culpa o que “con tres gramos” igual aumentas de peso… no estás sola. <strong>Vida Plena</strong> nace para acompañarte con ciencia y calidez.</p>
+            <p>Olvida las dietas extremas. Aquí aprenderás a entender tus hormonas, a alimentarte sin miedo y a construir una relación amable con tu cuerpo en esta nueva etapa.</p>
+            <div class="daily-tip" id="tipContainer">
+                <i class="fas fa-leaf"></i> <strong>Consejo del día:</strong>
+                <span id="dailyTipText">Cargando...</span>
+            </div>
+            <button class="primary" id="refreshTip" style="margin-top: 0.5rem;">✨ Nuevo consejo</button>
+        </div>
+        <div class="card">
+            <h2><i class="fas fa-chart-line"></i> ¿Qué encontrarás aquí?</h2>
+            <ul style="margin-left: 1.5rem;">
+                <li>📘 <strong>Aprender</strong>: lecciones sobre hormonas, metabolismo, proteínas, carbohidratos, autocompasión y libido.</li>
+                <li>❤️ <strong>Registro emocional</strong>: anota cómo te sientes al comer, sin números, solo para reconectar.</li>
+                <li>🍽️ <strong>Plato saludable</strong>: guía visual para equilibrar tu plato sin contar calorías, con menús y frases motivadoras.</li>
+                <li>🏃 <strong>Ejercicio sugerido</strong>: ingresa lo que comiste y obtén una sugerencia de ejercicio para moverte con alegría, sin castigo.</li>
+                <li>🚶 <strong>Pasos saludables</strong>: registro diario de pasos con meta recomendada.</li>
+                <li>💬 <strong>Chat confidencial</strong>: un espacio seguro para hablar de tus miedos, también de libido o cualquier tema.</li>
+                <li>🤝 <strong>Comunidad</strong>: espacio de apoyo donde compartir y escuchar.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Aprender (añadido acordeón sobre libido) -->
+    <div id="aprender" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-brain"></i> Lecciones para soltar el miedo</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">¿Por qué ya no bajo con la misma dieta? <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        En la menopausia, la caída de estrógenos hace que el cuerpo almacene grasa más fácilmente en el abdomen y se vuelva más sensible a la insulina. No es tu culpa ni falta de fuerza de voluntad. La solución no es comer menos, sino darle a tu cuerpo lo que necesita: proteína, grasas buenas y carbohidratos bien elegidos.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Proteína: tu mejor aliada <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        La proteína ayuda a preservar masa muscular (que se pierde con la edad) y da saciedad. Incluye huevo, pescado, pollo, legumbres, tofu o tempeh en cada comida principal.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Carbohidratos: no son el enemigo <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        Eliminarlos por completo genera más ansiedad y bajones de energía. Elige integrales, avena, quinoa, camote y combínalos siempre con proteína y vegetales para equilibrar la glucosa.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Grasas saludables y antiinflamación <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        Aguacate, aceite de oliva extra virgen, frutos secos y semillas ayudan a calmar la inflamación y son esenciales para la producción hormonal.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Autocompasión: el ingrediente secreto <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        Trátate como tratarías a una amiga. Si hoy comiste algo que crees “prohibido”, no te castigues. Un día no define tu camino. La culpa engorda más que el alimento.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">💖 Libido en la menopausia: consejos para reconectar <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        Es normal que el deseo sexual fluctúe con los cambios hormonales. Aquí algunos tips:<br>
+                        - Comunícate con tu pareja: la confianza y la ternura son base del placer.<br>
+                        - Incorpora alimentos ricos en zinc (semillas de calabaza, mariscos) y magnesio (frutos secos, chocolate amargo).<br>
+                        - La actividad física regular mejora la circulación y el ánimo.<br>
+                        - El lubricante puede ser un gran aliado si hay sequedad; no dudes en usarlo.<br>
+                        - Busca espacios de intimidad sin presión, enfócate en las caricias y el bienestar mutuo.<br>
+                        - Si la falta de deseo te preocupa, consulta con tu ginecóloga, hay opciones seguras.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registro emocional (igual) -->
+    <div id="emociones" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-smile"></i> ¿Cómo te sientes hoy?</h2>
+            <div class="mood-form">
+                <div class="mood-options" id="moodOptions">
+                    <button data-mood="tranquila" class="mood-btn">😌 Tranquila</button>
+                    <button data-mood="ansiosa" class="mood-btn">😥 Ansiosa</button>
+                    <button data-mood="culpable" class="mood-btn">😔 Culpable</button>
+                    <button data-mood="fuerte" class="mood-btn">💪 Fuerte</button>
+                    <button data-mood="cansada" class="mood-btn">😴 Cansada</button>
+                </div>
+                <textarea id="noteEntry" rows="2" placeholder="¿Qué pasó antes o después de comer? (opcional)"></textarea>
+                <button id="saveMood" class="primary">Guardar registro</button>
+            </div>
+        </div>
+        <div class="card">
+            <h2><i class="fas fa-history"></i> Mis registros</h2>
+            <div id="entriesList" class="entries-list"></div>
+            <button id="clearEntries" style="background: none; border: none; color:#b45f3b; margin-top:0.5rem; cursor:pointer;">🗑️ Borrar todo</button>
+        </div>
+        <div class="card">
+            <p><i class="fas fa-comment-dots"></i> <strong>¿Sientes culpa después de comer?</strong> Respira profundo. Recuerda: tu cuerpo merece alimento, no restricción. Puedes escribir en tu registro y después leerlo con cariño.</p>
+        </div>
+    </div>
+
+    <!-- Plato saludable (mejorado con más menús y frases, igual que antes) -->
+    <div id="plato" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-utensils"></i> El método del plato en menopausia</h2>
+            <div class="plate-container">
+                <div class="plate">
+                    <div class="plate-inner">🌿✨</div>
+                </div>
+                <div class="plate-legend">
+                    <p><span style="background:#87b38b; display:inline-block; width:20px; height:20px; border-radius:50%;"></span> <strong>½ plato:</strong> Vegetales variados (crudos o cocidos).</p>
+                    <p><span style="background:#f2c94c; display:inline-block; width:20px; height:20px; border-radius:50%;"></span> <strong>¼ plato:</strong> Proteína (pollo, pescado, legumbres, tofu).</p>
+                    <p><span style="background:#e6a87e; display:inline-block; width:20px; height:20px; border-radius:50%;"></span> <strong>¼ plato:</strong> Carbohidratos complejos (quinoa, arroz integral, camote).</p>
+                    <p>+ <i class="fas fa-oil-can"></i> 1 cucharada de grasa saludable (aceite de oliva, aguacate).</p>
+                </div>
+            </div>
+            <p>No necesitas medir en gramos. Visualiza tu plato y sírvete con generosidad. Así aseguras nutrientes clave para tus huesos, músculos y equilibrio hormonal.</p>
+        </div>
+        <div class="card">
+            <h2><i class="fas fa-sun"></i> Desayunos que nutren y sacian</h2>
+            <ul>
+                <li>🥣 Yogur natural griego + 1/2 taza de frutos rojos + 2 cucharadas de avena + nueces.</li>
+                <li>🍳 Revuelto de 2 huevos con espinacas y champiñones + 1 rebanada de pan integral.</li>
+                <li>🥑 Tostada de pan de centeno con aguacate y salmón ahumado + semillas de chía.</li>
+                <li>🥤 Batido verde: espinacas, 1/2 plátano, proteína vegetal, leche de almendras y cucharadita de mantequilla de maní.</li>
+                <li>🍚 Pudín de chía con leche de coco, canela y frutas frescas.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2><i class="fas fa-utensil-spoon"></i> Comidas principales (almuerzo / cena)</h2>
+            <ul>
+                <li>🍗 Pechuga de pollo a la plancha con puré de camote y brócoli salteado.</li>
+                <li>🐟 Filete de merluza al horno con espárragos trigueros y quinoa.</li>
+                <li>🥗 Ensalada templada de lentejas, tomate, aguacate, pepino y huevo duro.</li>
+                <li>🍛 Tofu salteado con verduras (zanahoria, calabacín, pimiento) y arroz integral.</li>
+                <li>🥘 Calabacines rellenos de carne magra y quinoa gratinados.</li>
+                <li>🍲 Crema de calabaza con jengibre + pescado a la plancha + ensalada verde.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2><i class="fas fa-apple-alt"></i> Colaciones saludables (entre comidas)</h2>
+            <ul>
+                <li>🍎 1 manzana + 10 almendras.</li>
+                <li>🥕 Palitos de zanahoria y pepino con hummus.</li>
+                <li>🍓 Yogur natural con un puñado de frutos rojos.</li>
+                <li>🥚 1 huevo duro + 1 kiwi.</li>
+                <li>🌰 2 nueces de Brasil + 1 mandarina.</li>
+                <li>🥑 ½ aguacate con limón y semillas de girasol.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2><i class="fas fa-heart"></i> Frases para seguir sin miedo</h2>
+            <div id="motivationalPhrase" style="background: #fff3ea; border-radius: 1rem; padding: 1rem; text-align: center; font-style: italic;">
+                Cargando frase...
+            </div>
+            <button id="newPhraseBtn" class="primary" style="margin-top: 1rem;">✨ Nueva frase</button>
+        </div>
+    </div>
+
+    <!-- NUEVA SECCIÓN: Ejercicio sugerido (calorías) -->
+    <div id="ejercicio" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-futbol"></i> Convierte lo que comiste en movimiento</h2>
+            <p>Esta herramienta es solo una guía lúdica para ayudarte a asociar la comida con movimiento placentero, <strong>no para generar culpa</strong>. Recuerda: el ejercicio debe ser disfrute, no castigo.</p>
+            <div>
+                <label for="foodInput">¿Qué comiste? (opcional)</label>
+                <input type="text" id="foodInput" placeholder="Ejemplo: una rebanada de pastel, 1 manzana, etc.">
+            </div>
+            <div style="margin-top: 1rem;">
+                <label for="caloriesInput">Calorías aproximadas (opcional, si no sabes déjalo en blanco)</label>
+                <input type="number" id="caloriesInput" placeholder="Ej: 250">
+            </div>
+            <button id="suggestExerciseBtn" class="primary" style="margin-top: 1rem;">💪 Sugerir ejercicio</button>
+            <div id="exerciseSuggestion" class="exercise-result">
+                <!-- resultado dinámico -->
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem;"><i class="fas fa-info-circle"></i> Si no ingresas calorías, estimaremos según la comida (valores promedio). El objetivo es moverte con alegría, no compensar obsesivamente.</p>
+        </div>
+        <div class="card">
+            <h2><i class="fas fa-heartbeat"></i> Movimientos recomendados en menopausia</h2>
+            <ul>
+                <li>🚶‍♀️ Caminar a ritmo ligero (quema ~200-300 kcal/hora).</li>
+                <li>🧘‍♀️ Yoga o Pilates: mejora la flexibilidad y reduce estrés.</li>
+                <li>🏋️‍♀️ Fuerza con pesas ligeras: combate la pérdida muscular.</li>
+                <li>🚴‍♀️ Bicicleta estática o al aire libre.</li>
+                <li>💃 Bailar: mueve el cuerpo con música que te guste.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Pasos saludables (igual) -->
+    <div id="pasos" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-shoe-prints"></i> Caminata saludable</h2>
+            <p>Caminar es uno de los mejores ejercicios en la menopausia: ayuda a controlar el peso, fortalece los huesos y mejora el estado de ánimo. <strong>No se trata de obsesionarse con los números</strong>, sino de moverse con cariño.</p>
+            <p>📊 <strong>Recomendación general:</strong> entre <strong>6,000 y 8,000 pasos al día</strong>. Si ahora estás en menos, ve aumentando poco a poco. ¡Cada paso cuenta!</p>
+        </div>
+        <div class="card">
+            <h2><i class="fas fa-chart-line"></i> Mis pasos hoy</h2>
+            <div class="steps-input-group">
+                <input type="number" id="stepCount" placeholder="Ej: 7500">
+                <button id="saveSteps" class="primary">Guardar pasos</button>
+            </div>
+            <div id="stepsDisplay" style="margin-top: 1rem; font-size: 1.2rem; font-weight: bold;"></div>
+            <div id="stepsHistory" class="steps-history"></div>
+            <button id="clearSteps" style="background: none; border: none; color:#b45f3b; margin-top:0.5rem; cursor:pointer;">🗑️ Borrar historial</button>
+        </div>
+        <div class="card">
+            <p><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Si no tienes podómetro, puedes usar la app de salud de tu móvil o simplemente registrar el tiempo que caminas (ej: 30 min ≈ 3,000 pasos). Lo importante es la constancia.</p>
+        </div>
+    </div>
+
+    <!-- Chat confidencial (con libido mejorada) -->
+    <div id="chat" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-comments"></i> Espacio seguro para hablar</h2>
+            <p>Aquí puedes escribir lo que sientes, tus miedos, preocupaciones, también sobre libido o cualquier tema. Todo se guarda solo en tu dispositivo. Nadie más puede leerlo.</p>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Escribe aquí... (confidencial)">
+                    <button id="sendChatBtn">Enviar</button>
+                </div>
+            </div>
+            <div class="confidential-note">
+                <i class="fas fa-lock"></i> Todo lo que escribes permanece solo en tu teléfono o computadora. Es privado y confidencial.
+            </div>
+            <button id="clearChat" style="background: none; border: none; color:#b45f3b; margin-top:1rem; cursor:pointer;">🗑️ Borrar toda la conversación</button>
+        </div>
+    </div>
+
+    <!-- Comunidad (igual) -->
+    <div id="comunidad" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-users"></i> No estás sola</h2>
+            <div class="community-post">
+                <i class="fas fa-user-circle"></i> <strong>Laura, 52 años</strong><br>
+                “Dejé de pesar los alimentos después de años de restricción. Con el método del plato he recuperado energía y he dejado de pensar en comida todo el día. Mi peso se estabilizó.”
+            </div>
+            <div class="community-post">
+                <i class="fas fa-user-circle"></i> <strong>Marta, 48 años</strong><br>
+                “Vivía con miedo a los carbohidratos. Aprendí que no son malos y ahora disfruto una tortita de maíz sin culpa. Mi ansiedad bajó muchísimo.”
+            </div>
+            <p style="margin-top:1rem;">
+                <i class="fab fa-whatsapp"></i> 
+                <a href="https://chat.whatsapp.com/EWHvHXs4ttOG6VRiyQrso2" target="_blank" class="whatsapp-btn">
+                    Unirme al grupo de apoyo 🌸
+                </a>
+            </p>
+            <p style="margin-top:1rem;"><i class="fas fa-hashtag"></i> Comparte tu experiencia con <strong>#VidaPlenaMenopausia</strong>.</p>
+        </div>
+    </div>
+
+    <footer>
+        🌸 Vida Plena no sustituye atención profesional. Siempre consulta con tu médico o nutrióloga.
+    </footer>
+</div>
+
+<script>
+    // ---------- TABS ----------
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            contents.forEach(content => content.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            tabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+
+    // ---------- ACCORDION ----------
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+            content.classList.toggle('show');
+            const icon = header.querySelector('i');
+            if (content.classList.contains('show')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        });
+    });
+
+    // ---------- EMOCIONES ----------
+    let selectedMood = null;
+    const moodBtns = document.querySelectorAll('.mood-btn');
+    moodBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            moodBtns.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedMood = btn.getAttribute('data-mood');
+        });
+    });
+    function saveMoodToStorage() {
+        if (!selectedMood) {
+            alert("Selecciona cómo te sientes antes de guardar.");
+            return;
+        }
+        const note = document.getElementById('noteEntry').value.trim();
+        const entry = { mood: selectedMood, note: note, date: new Date().toLocaleString() };
+        let entries = JSON.parse(localStorage.getItem('vidaPlenaEntries')) || [];
+        entries.unshift(entry);
+        localStorage.setItem('vidaPlenaEntries', JSON.stringify(entries));
+        renderEntries();
+        document.getElementById('noteEntry').value = '';
+        moodBtns.forEach(b => b.classList.remove('selected'));
+        selectedMood = null;
+    }
+    function renderEntries() {
+        const container = document.getElementById('entriesList');
+        const entries = JSON.parse(localStorage.getItem('vidaPlenaEntries')) || [];
+        if (entries.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#b29a84;">Aún no hay registros. Escribe cómo te sientes 🌸</p>';
+            return;
+        }
+        let html = '';
+        entries.forEach(entry => {
+            let moodEmoji = '';
+            switch(entry.mood) {
+                case 'tranquila': moodEmoji = '😌'; break;
+                case 'ansiosa': moodEmoji = '😥'; break;
+                case 'culpable': moodEmoji = '😔'; break;
+                case 'fuerte': moodEmoji = '💪'; break;
+                case 'cansada': moodEmoji = '😴'; break;
+                default: moodEmoji = '🌸';
+            }
+            html += `<div class="entry-item"><strong>${entry.date}</strong> ${moodEmoji} ${entry.mood}<br>${entry.note ? `📝 ${entry.note}` : ''}</div>`;
+        });
+        container.innerHTML = html;
+    }
+    document.getElementById('saveMood').addEventListener('click', saveMoodToStorage);
+    document.getElementById('clearEntries').addEventListener('click', () => {
+        if (confirm('¿Borrar todos los registros emocionales?')) {
+            localStorage.removeItem('vidaPlenaEntries');
+            renderEntries();
+        }
+    });
+    renderEntries();
+
+    // ---------- CONSEJOS DEL DÍA ----------
+    const tips = [
+        "Tu cuerpo está en una nueva etapa, merece cuidado, no castigo.",
+        "Si hoy comiste algo que crees 'prohibido', respira. No hay alimentos prohibidos.",
+        "La culpa engorda más que la comida. Permítete disfrutar sin juicio.",
+        "Prioriza proteína en cada comida para sentirte más saciada.",
+        "Un desliz no arruina tu camino. La consistencia es lo que importa.",
+        "Incluye vegetales en cada plato: te darán fibra, vitaminas y calma.",
+        "No compares tu etapa con la de hace 10 años. Honra el presente.",
+        "Bebe agua a lo largo del día; la deshidratación puede confundirse con hambre.",
+        "Dormir bien es parte de la salud metabólica. Cuida tu descanso.",
+        "Repite: 'Puedo comer sin miedo. Mi cuerpo sabe lo que necesita'."
+    ];
+    function showRandomTip() {
+        const randomIndex = Math.floor(Math.random() * tips.length);
+        document.getElementById('dailyTipText').innerText = tips[randomIndex];
+    }
+    showRandomTip();
+    document.getElementById('refreshTip').addEventListener('click', showRandomTip);
+
+    // ---------- PASOS ----------
+    function renderSteps() {
+        const today = new Date().toLocaleDateString();
+        const stepsData = JSON.parse(localStorage.getItem('vidaPlenaSteps')) || {};
+        const todaySteps = stepsData[today] || 0;
+        document.getElementById('stepsDisplay').innerHTML = `📅 Hoy: <strong>${todaySteps}</strong> pasos`;
+        const historyDiv = document.getElementById('stepsHistory');
+        let historyHtml = '<strong>Últimos días:</strong><ul style="margin-top:0.5rem;">';
+        const last7 = Object.entries(stepsData).sort((a,b) => new Date(b[0]) - new Date(a[0])).slice(0,7);
+        if (last7.length === 0) historyHtml += '<li>No hay registros aún</li>';
+        else last7.forEach(([date, steps]) => { historyHtml += `<li>${date}: ${steps} pasos</li>`; });
+        historyHtml += '</ul>';
+        historyDiv.innerHTML = historyHtml;
+    }
+    function saveSteps() {
+        const stepsInput = document.getElementById('stepCount');
+        let steps = parseInt(stepsInput.value);
+        if (isNaN(steps) || steps < 0) { alert('Ingresa un número válido de pasos (0 o más)'); return; }
+        const today = new Date().toLocaleDateString();
+        let stepsData = JSON.parse(localStorage.getItem('vidaPlenaSteps')) || {};
+        stepsData[today] = steps;
+        localStorage.setItem('vidaPlenaSteps', JSON.stringify(stepsData));
+        renderSteps();
+        stepsInput.value = '';
+    }
+    document.getElementById('saveSteps').addEventListener('click', saveSteps);
+    document.getElementById('clearSteps').addEventListener('click', () => {
+        if (confirm('¿Borrar todo el historial de pasos?')) {
+            localStorage.removeItem('vidaPlenaSteps');
+            renderSteps();
+        }
+    });
+    renderSteps();
+
+    // ---------- CHAT (con detección de libido) ----------
+    function getBotResponse(userMessage) {
+        const msg = userMessage.toLowerCase();
+        if (msg.includes('libido') || msg.includes('deseo') || msg.includes('sexual') || msg.includes('intimidad')) {
+            return "Es muy común que la menopausia afecte el deseo sexual. No te preocupes, no estás sola. Te recomiendo: comunicarte con tu pareja, explorar lubricantes si hay sequedad, y hablar con tu ginecóloga. También hay alimentos como el zinc (semillas de calabaza) y el ejercicio que ayudan. ¿Quieres que profundice en algún aspecto?";
+        } else if (msg.includes('miedo') || msg.includes('temor') || msg.includes('asustada')) {
+            return "Entiendo que sientas miedo. Es normal tener miedo a lo desconocido, especialmente con los cambios. ¿Qué es lo que más te preocupa? Aquí estoy para escucharte.";
+        } else if (msg.includes('gorda') || msg.includes('engordar') || msg.includes('peso') || msg.includes('kilos')) {
+            return "El miedo a aumentar de peso es muy común en la menopausia. Pero recuerda: tu cuerpo está cambiando y merece compasión, no castigo. ¿Te gustaría explorar juntas cómo sentirte más tranquila con tu cuerpo?";
+        } else if (msg.includes('sol') || msg.includes('sola') || msg.includes('nadie')) {
+            return "No estás sola, aunque a veces se sienta así. Muchas mujeres pasan por lo mismo. Me tienes a mí para escucharte y también puedes unirte al grupo de WhatsApp si quieres compañía. ¿Te gustaría que hablemos de eso?";
+        } else if (msg.includes('ansiedad') || msg.includes('ansiosa') || msg.includes('nervios')) {
+            return "La ansiedad puede ser abrumadora. Respirar profundamente a veces ayuda. ¿Quieres que te comparta una técnica de respiración? O si prefieres, cuéntame más sobre lo que sientes.";
+        } else if (msg.includes('hormona') || msg.includes('cambio') || msg.includes('menopausia')) {
+            return "Los cambios hormonales son reales y pueden afectar tanto el cuerpo como el ánimo. No es tu culpa. ¿Hay algo específico que te preocupe de esta etapa?";
+        } else if (msg.includes('comer') || msg.includes('dieta') || msg.includes('comida')) {
+            return "La relación con la comida a veces se vuelve difícil. Aquí no hay dietas restrictivas. Quiero que sepas que puedes comer sin culpa. ¿Qué es lo que más te preocupa al respecto?";
+        } else {
+            return "Gracias por compartir esto conmigo. Valoro tu confianza. ¿Hay algo más en lo que pueda acompañarte? Recuerda que aquí es un espacio seguro.";
+        }
+    }
+    function loadChatHistory() {
+        const messages = JSON.parse(localStorage.getItem('vidaPlenaChat')) || [];
+        const container = document.getElementById('chatMessages');
+        container.innerHTML = '';
+        messages.forEach(msg => {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', msg.sender === 'user' ? 'user-message' : 'bot-message');
+            messageDiv.textContent = msg.text;
+            container.appendChild(messageDiv);
+        });
+        container.scrollTop = container.scrollHeight;
+    }
+    function addMessage(sender, text) {
+        const messages = JSON.parse(localStorage.getItem('vidaPlenaChat')) || [];
+        messages.push({ sender, text, timestamp: new Date().toISOString() });
+        localStorage.setItem('vidaPlenaChat', JSON.stringify(messages));
+        loadChatHistory();
+    }
+    function sendUserMessage() {
+        const input = document.getElementById('chatInput');
+        const userText = input.value.trim();
+        if (userText === '') return;
+        addMessage('user', userText);
+        input.value = '';
+        setTimeout(() => {
+            const botResponse = getBotResponse(userText);
+            addMessage('bot', botResponse);
+        }, 500);
+    }
+    document.getElementById('sendChatBtn').addEventListener('click', sendUserMessage);
+    document.getElementById('chatInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') sendUserMessage(); });
+    document.getElementById('clearChat').addEventListener('click', () => {
+        if (confirm('¿Borrar toda la conversación?')) {
+            localStorage.removeItem('vidaPlenaChat');
+            loadChatHistory();
+        }
+    });
+    loadChatHistory();
+
+    // ---------- FRASES MOTIVACIONALES ----------
+    const phrases = [
+        "Cada plato es una oportunidad para nutrirte con amor, no para castigarte.",
+        "Tu cuerpo no merece menos alimento, merece mejor compañía emocional.",
+        "Un desliz no arruina tu camino. La constancia es lo que transforma.",
+        "Comer no es un acto de valentía, es un acto de autocuidado. Permítetelo.",
+        "La comida no es tu enemiga. La culpa sí. Aliméntate sin miedo.",
+        "Visualiza tu plato con colores, eso ya es ganancia.",
+        "Hoy puedes elegir cuidarte con calma, no con rigidez.",
+        "La menopausia no es una sentencia, es una nueva etapa para escucharte.",
+        "Más importante que los kilos es cómo te sientes al caminar, al reír, al vivir.",
+        "La proteína, las grasas buenas y los vegetales son tus aliadas. Invítalas a tu mesa."
+    ];
+    function showRandomPhrase() {
+        const randomIndex = Math.floor(Math.random() * phrases.length);
+        document.getElementById('motivationalPhrase').innerHTML = `🌸 "${phrases[randomIndex]}" 🌸`;
+    }
+    showRandomPhrase();
+    document.getElementById('newPhraseBtn').addEventListener('click', showRandomPhrase);
+
+    // ---------- EJERCICIO SUGERIDO (calorías a movimiento) ----------
+    // Base de datos simple de alimentos comunes (por si no ingresan calorías)
+    const foodCalories = {
+        "manzana": 80,
+        "plátano": 105,
+        "yogur": 120,
+        "pastel": 350,
+        "galleta": 150,
+        "pan": 250,
+        "pollo": 200,
+        "pizza": 285,
+        "hamburguesa": 500,
+        "ensalada": 150,
+        "chocolate": 200,
+        "helado": 250
+    };
+    function suggestExercise() {
+        const foodInput = document.getElementById('foodInput').value.trim().toLowerCase();
+        let calories = parseInt(document.getElementById('caloriesInput').value);
+        if (isNaN(calories)) {
+            // buscar en diccionario si hay coincidencia
+            let found = false;
+            for (let key in foodCalories) {
+                if (foodInput.includes(key)) {
+                    calories = foodCalories[key];
+                    found = true;
+                    break;
+                }
+            }
+            if (!found && foodInput !== "") {
+                // si no encuentra, estimación genérica
+                calories = 200;
+                // pero mostramos mensaje informativo
+            } else if (foodInput === "" && isNaN(calories)) {
+                document.getElementById('exerciseSuggestion').innerHTML = "<p>Ingresa algún alimento o calorías para obtener una sugerencia de ejercicio.</p>";
+                return;
+            }
+        }
+        if (isNaN(calories) || calories <= 0) {
+            document.getElementById('exerciseSuggestion').innerHTML = "<p>No entendí las calorías. Intenta con un número válido o escribe el alimento.</p>";
+            return;
+        }
+        // Calcular ejercicios
+        const walkingCalPerMin = 5;    // 5 kcal/min caminata moderada
+        const cyclingCalPerMin = 7;
+        const yogaCalPerMin = 3;
+        const runningCalPerMin = 10;
+        const walkMin = Math.ceil(calories / walkingCalPerMin);
+        const cycleMin = Math.ceil(calories / cyclingCalPerMin);
+        const yogaMin = Math.ceil(calories / yogaCalPerMin);
+        const runMin = Math.ceil(calories / runningCalPerMin);
+        const suggestion = `
+            <p><strong>🔥 Para aproximadamente ${calories} kcal:</strong></p>
+            <ul style="text-align: left;">
+                <li>🚶‍♀️ Caminar a ritmo moderado: <strong>${walkMin} minutos</strong></li>
+                <li>🚴‍♀️ Bicicleta (suave): <strong>${cycleMin} minutos</strong></li>
+                <li>🧘‍♀️ Yoga o estiramientos: <strong>${yogaMin} minutos</strong></li>
+                <li>🏃‍♀️ Trote ligero: <strong>${runMin} minutos</strong></li>
+            </ul>
+            <p><i class="fas fa-smile"></i> Elige el que más te guste y muévete con alegría. No se trata de “quemar” lo que comiste, sino de celebrar que tu cuerpo puede moverse.</p>
+        `;
+        document.getElementById('exerciseSuggestion').innerHTML = suggestion;
+    }
+    document.getElementById('suggestExerciseBtn').addEventListener('click', suggestExercise);
+</script>
+</body>
+</html>
